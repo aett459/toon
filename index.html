@@ -98,7 +98,7 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const blank=pid=>({id:uid(),name:'',author:'',pid,status:'연재',own:null,total:null,asof:td(),type:'',dow:new Date().getDay(),n:0,m:0,anchor:td(),skips:[],done:{},lastOwn:null,note:'',tag:'',collect:false});
 const W=id=>db.w.find(w=>w.id==id),P=id=>db.p.find(p=>p.id==id);
 /* 일정 계산: 정기 사이클 + 비정기 휴재(해당 날짜만 제외) */
-const dl=(y,mo,r)=>{const last=new Date(y,mo+1,0).getDate();if(r<2)return[10+r,20+r,last];const l=[];for(let n=10;n<=last;n++)if(n%10==r)l.push(n);return l};
+const dl=(y,mo,r)=>{const last=new Date(y,mo+1,0).getDate();if(r<2)return[10+r,20+r,last];const l=[];for(let n=1;n<=last;n++)if(n%10==r)l.push(n);return l};
 function dsch(w,s,c,rest){const an=w.anchor||td(),r=(+an.slice(8))%10,[sy,sm,sd]=s.split('-').map(Number),[ay,am,ao]=an.split('-').map(Number),pos=dl(sy,sm-1,r).indexOf(sd);if(pos<0)return false;if(!rest)return true;
 const mi=(y,m)=>y*12+m-1,ln=i=>dl(Math.floor(i/12),i%12,r).length,a0=mi(ay,am),off=i=>{let t=0;if(i>=a0)for(let j=a0;j<i;j++)t+=ln(j);else for(let j=i;j<a0;j++)t-=ln(j);return t},ai=dl(ay,am-1,r).filter(n=>n<ao).length,k=off(mi(sy,sm))+pos-ai,p=((k%c)+c)%c;return p<w.n}
 function sched(w,s){if(!w.type)return false;const c=(w.n|0)+(w.m|0),rest=w.n>0&&w.m>0;if(w.type=='d')return dsch(w,s,c,rest);let an=w.anchor||td();an=ad(an,(w.dow-pd(an).getDay()+7)%7);const k=df(s,an);if(k%7)return false;if(rest){const p=(((k/7)%c)+c)%c;if(p>=w.n)return false}return true}
