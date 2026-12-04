@@ -59,6 +59,13 @@ textarea.in{height:160px;padding:10px 12px}
 .x{border:0;background:none;color:#8a4b00;font-weight:700;height:44px}
 #to{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:0 16px;height:44px;display:none;align-items:center;gap:14px;font-size:14px;white-space:nowrap}
 #to.on{display:flex}#to button{border:0;background:none;color:var(--y);font-weight:700}
+.f,.two .f,.ln>*{min-width:0}
+.cp.st{flex-wrap:nowrap;gap:6px}.cp.st button{flex:1 1 auto;min-width:0;height:38px;padding:0 6px;font-size:13px;white-space:nowrap}
+input.in[type=date]{display:block;-webkit-appearance:none;appearance:none;width:100%;min-width:0;max-width:100%;height:44px;text-align:left;line-height:42px;padding:0 12px}
+input.in[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1em}
+#sh{overscroll-behavior:none;touch-action:none}
+#sc{touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+html.lock,html.lock body{overflow:hidden;position:fixed;width:100%}
 </style></head><body>
 <div id="app"></div><div id="sh"><div id="sc"></div></div><div id="to"></div>
 <script>
@@ -82,7 +89,7 @@ const s1=w=>w.type=='w'?DW[w.dow]+'요 연재':w.type=='d'?'10일 연재':'';
 function toast(m,u){const t=$('#to');t.innerHTML=E(m)+(u?'<button data-a="undo">실행 취소</button>':'');t.className='on';clearTimeout(tt);tt=setTimeout(()=>t.className='',5000)}
 function act(fn,m){snap=JSON.stringify(db);fn();save();render();if(m)toast(m,1)}
 function ru(w){const d=ui.d,sk=(w.skips||[]).includes(d),dn=w.done&&d in w.done,m=miss(w),a='data-i="'+w.id+'"';
-const r=sk?'<button class="b" data-a="unsk" '+a+'>취소</button>':dn?'<button class="b" data-a="undn" '+a+'>취소</button>':(d>td()?'':'<button class="b p" data-a="own" '+a+'>소장</button>')+'<button class="b" data-a="sk" '+a+'>휴재</button>';
+const r=sk?'<button class="b" data-a="unsk" '+a+'>취소</button>':dn?'<button class="b" data-a="undn" '+a+'>취소</button>':'<button class="b" data-a="sk" '+a+'>휴재</button>'+(d>td()?'':'<button class="b p" data-a="own" '+a+'>소장</button>');
 return '<div class="w'+(sk?' off':'')+'"><div><div class="wn">'+E(w.name)+'</div><div class="ws">'+(sk?'이번 회차 휴재':dn?'소장 완료':s1(w)+(m?' · 미소장 '+m+'화':''))+'</div></div><div class="bt">'+r+'</div></div>'}
 function vu(){const mon=ad(ui.d,-((pd(ui.d).getDay()+6)%7)),ds=[0,1,2,3,4,5,6].map(i=>ad(mon,i));
 let h='<div class="ti"><h1>업데이트</h1><div class="nv"><button data-a="wk" data-v="-7">‹</button><button data-a="to">오늘</button><button data-a="wk" data-v="7">›</button></div></div><div class="days">'+ds.map((d,i)=>'<button class="day'+(d==ui.d?' on':'')+'" data-a="day" data-v="'+d+'">'+'월화수목금토일'[i]+'<b>'+(+d.slice(8))+'</b></button>').join('')+'</div>',n=0;
@@ -106,15 +113,16 @@ $('#app').innerHTML='<div class="body">'+h+'</div><div class="tabs">'+[['u','업
 function sheet(w,isNew){ed=JSON.parse(JSON.stringify(w));ed._n=isNew;ds()}
 function ds(){const w=ed,u=w.type=='w'?'주':'회';$('#sc').innerHTML=
 '<div class="f"><label>작품명</label><input class="in" id="fn" value="'+E(w.name)+'"></div><div class="two"><div class="f"><label>작가</label><input class="in" id="fa" value="'+E(w.author)+'"></div><div class="f"><label>플랫폼</label><select class="in" id="fp">'+db.p.map(p=>'<option value="'+p.id+'"'+(p.id==w.pid?' selected':'')+'>'+E(p.name)+'</option>').join('')+'</select></div></div>'+
-'<div class="f"><span class="k">상태</span><div class="cp">'+S.map(s=>'<button class="'+(s==w.status?'on':'')+'" data-a="est" data-v="'+s+'">'+s+'</button>').join('')+'</div></div>'+
+'<div class="f"><span class="k">상태</span><div class="cp st">'+S.map(s=>'<button class="'+(s==w.status?'on':'')+'" data-a="est" data-v="'+s+'">'+s+'</button>').join('')+'</div></div>'+
 '<div class="two"><div class="f"><label>소장 회차</label><input class="in" id="fo" type="number" inputmode="numeric" value="'+(w.own==null?'':w.own)+'"></div><div class="f"><label>전체 회차</label><input class="in" id="ft" type="number" inputmode="numeric" value="'+(w.total==null?'':w.total)+'"></div></div><div class="f"><label>전체 회차 확인일</label><input class="in" id="fs" type="date" value="'+(w.asof||'')+'"></div>'+
 '<div class="f"><span class="k">연재 주기</span><div class="cp">'+[['','없음'],['w','주 1회'],['d','10일 1회']].map(([k,n])=>'<button class="'+(k==w.type?'on':'')+'" data-a="ety" data-v="'+k+'">'+n+'</button>').join('')+'</div></div>'+
 (w.type?(w.type=='w'?'<div class="f"><span class="k">요일</span><div class="cp">'+[...DW].map((n,i)=>'<button class="'+(i==w.dow?'on':'')+'" data-a="edw" data-v="'+i+'">'+n+'</button>').join('')+'</div></div>':'')+
 '<div class="two"><div class="f"><label>정기 휴재: 연재 ('+u+')</label><input class="in" id="fcn" type="number" inputmode="numeric" value="'+(w.n||'')+'"></div><div class="f"><label>그 뒤 휴재 ('+u+')</label><input class="in" id="fcm" type="number" inputmode="numeric" value="'+(w.m||'')+'"></div></div><div class="f"><label>기준 업데이트 날짜 (연재 첫 회 날짜)</label><input class="in" id="fan" type="date" value="'+(w.anchor||'')+'"></div>'+
 '<div class="f"><span class="k">비정기 휴재 날짜</span>'+(w.skips||[]).map(s=>'<div class="sk"><span>'+s+'</span><button class="x" data-a="dsk" data-v="'+s+'">삭제</button></div>').join('')+'<div class="ln"><input class="in" id="fk" type="date"><button class="b" style="height:44px" data-a="ask">추가</button></div></div>':'')+
-'<div class="f"><label>메모</label><input class="in" id="fm" value="'+E(w.note)+'"></div><div class="ln"><button class="big" data-a="sv">저장</button>'+(w._n?'':'<button class="big o" style="color:#8a4b00" data-a="dw">삭제</button>')+'</div><button class="big" style="background:none;margin-top:8px;font-weight:400" data-a="cl">닫기</button>';$('#sh').className='on'}
+'<div class="f"><label>메모</label><input class="in" id="fm" value="'+E(w.note)+'"></div><div class="ln"><button class="big" data-a="sv">저장</button>'+(w._n?'':'<button class="big o" style="color:#8a4b00" data-a="dw">삭제</button>')+'</div><button class="big" style="background:none;margin-top:8px;font-weight:400" data-a="cl">닫기</button>';$('#sh').className='on';document.documentElement.classList.add('lock')}
 function sy(){const v=i=>{const e=$('#'+i);return e?e.value:null},n=i=>{const x=v(i);return x===''||x==null?null:+x};ed.name=v('fn');ed.author=v('fa');ed.pid=v('fp');ed.own=n('fo');ed.total=n('ft');ed.asof=v('fs')||td();ed.note=v('fm');if($('#fcn')){ed.n=n('fcn')||0;ed.m=n('fcm')||0;ed.anchor=v('fan')||td()}}
-const cl=()=>{$('#sh').className='';ed=null};
+const cl=()=>{$('#sh').className='';document.documentElement.classList.remove('lock');ed=null};
+$('#sh').addEventListener('touchmove',e=>{const c=$('#sc');if(!c.contains(e.target)||c.scrollHeight<=c.clientHeight+1)e.preventDefault()},{passive:false});
 /* 메모 붙여넣기 → 작품 */
 function parse(t,pid){const out=[];let st='연재';for(let l of t.split(/\r?\n/)){l=l.trim();if(!l)continue;const m=l.match(/^[-–—•*]\s*(.+)$/);
 if(!m){if(/시즌/.test(l))st='시즌 완결';else if(/^완결/.test(l))st='완결';else if(/모으는/.test(l))st='모으는 중';else if(/^연재/.test(l))st='연재';else if(/🤔|보류|막다/.test(l))st='보류';continue}
