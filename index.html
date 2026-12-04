@@ -69,6 +69,9 @@ input.in[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1em}
 html.lock,html.lock body{overflow:hidden;position:fixed;width:100%}
 input,select,textarea,.in{font-size:16px}
 .w>div:first-child{min-width:0;flex:1}.bt{flex:none}.nt{font-size:12px;color:var(--mu);margin-top:4px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-all}
+.w.wk{padding-top:13px;padding-bottom:13px}.wc{min-width:0;flex:1}.wl{display:flex;align-items:baseline;gap:6px;height:22px;line-height:22px;min-width:0}
+.wl .wn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sst{flex:none;font-size:12px;color:var(--mu);white-space:nowrap}
+.wk2{height:20px;line-height:20px;margin-top:2px;font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wk2 .mm{color:#8a4b00;font-weight:700}
 </style></head><body>
 <div id="app"></div><div id="sh"><div id="sc"></div></div><div id="to"></div>
 <script>
@@ -97,7 +100,8 @@ function toast(m,u){const t=$('#to');t.innerHTML=E(m)+(u?'<button data-a="undo">
 function act(fn,m){snap=JSON.stringify(db);fn();save();render();if(m)toast(m,1)}
 function ru(w){const d=ui.d,sk=(w.skips||[]).includes(d),dn=w.done&&d in w.done,m=miss(w),a='data-i="'+w.id+'"';
 const r=sk?'<button class="b" data-a="unsk" '+a+'>취소</button>':dn?'<button class="b" data-a="undn" '+a+'>취소</button>':'<button class="b" data-a="sk" '+a+'>휴재</button>'+(d>td()?'':'<button class="b p" data-a="own" '+a+'>소장</button>');
-return '<div class="w'+(sk?' off':'')+'"><div><div class="wn">'+E(w.name)+'</div>'+(()=>{const d=sday(w),st=sk?'이번 회차 휴재':dn?'소장 완료':'',l=d+(d&&st?' · ':'')+st,e=exp(w);return (l?'<div class="ws">'+E(l)+'</div>':'')+'<div class="ws">소장 '+(w.own==null?'–':w.own)+' / 전체 '+(e==null?'–':e)+(m?'<span class="m">미소장 '+m+'화</span>':'')+'</div>'+(w.note?'<div class="nt">'+E(w.note)+'</div>':'')})()+'</div><div class="bt">'+r+'</div></div>'}
+const d2=sday(w),e=exp(w),t=sk?'이번 회차 휴재':dn?'소장 완료':'';
+return '<div class="w wk'+(sk?' off':'')+'"><div class="wc"><div class="wl"><span class="wn">'+E(w.name)+'</span>'+(t?'<span class="sst">· '+t+'</span>':'')+'</div><div class="wk2">'+E(d2)+'</div><div class="wk2"><span'+(m?' class="mm"':'')+'>소장 '+(w.own==null?'–':w.own)+' / 전체 '+(e==null?'–':e)+'</span>'+(w.note?' · '+E(w.note):'')+'</div></div><div class="bt">'+r+'</div></div>'}
 function vu(){const mon=ad(ui.d,-((pd(ui.d).getDay()+6)%7)),ds=[0,1,2,3,4,5,6].map(i=>ad(mon,i));
 let h='<div class="ti"><h1>업데이트</h1><div class="nv"><button data-a="exp" aria-label="백업" style="width:44px;height:44px;border-radius:22px;padding:0;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 14v3a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-3"/></svg></button></div></div><div class="days">'+ds.map((d,i)=>'<button class="day'+(d==ui.d?' on':'')+'" data-a="day" data-v="'+d+'">'+'월화수목금토일'[i]+'<b>'+(+d.slice(8))+'</b></button>').join('')+'</div>',n=0;
 db.p.forEach(p=>{const ws=db.w.filter(w=>w.pid==p.id&&A.includes(w.status)&&sched(w,ui.d));if(!ws.length)return;n+=ws.length;h+='<div class="sh">'+E(p.name)+'<span>'+ws.length+'작품</span></div>'+ws.map(ru).join('')});
@@ -118,7 +122,7 @@ const IC={u:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" r
 function render(r){const b=$('.body'),y=b&&!r?b.scrollTop:0,t=ui.tab,h={u:vu,m:vm,p:vp,s:vs}[t]();
 $('#app').innerHTML='<div class="body">'+h+'</div><div class="tabs">'+[['u','업데이트'],['m','미소장'],['p','플랫폼'],['s','설정']].map(([k,n])=>'<button class="tab'+(k==t?' on':'')+'" data-a="tab" data-v="'+k+'">'+IC[k]+'<span>'+n+'</span></button>').join('')+'</div>';$('.body').scrollTop=y}
 /* 편집 시트 */
-function sheet(w,isNew){ed=JSON.parse(JSON.stringify(w));ed._n=isNew;ds()}
+function sheet(w,isNew){ed=JSON.parse(JSON.stringify(w));ed._n=isNew;ds();const c=$('#sc');c.scrollTop=0;requestAnimationFrame(()=>{c.scrollTop=0})}
 function ds(){const w=ed,u=w.type=='w'?'주':'회';$('#sc').innerHTML=
 '<div class="grab"></div>'+'<div class="f"><label>작품명</label><input class="in" id="fn" value="'+E(w.name)+'"></div><div class="two"><div class="f"><label>작가</label><input class="in" id="fa" value="'+E(w.author)+'"></div><div class="f"><label>플랫폼</label><select class="in" id="fp">'+db.p.map(p=>'<option value="'+p.id+'"'+(p.id==w.pid?' selected':'')+'>'+E(p.name)+'</option>').join('')+'</select></div></div>'+
 '<div class="f"><span class="k">상태</span><div class="cp st">'+S.map(s=>'<button class="'+(s==w.status?'on':'')+'" data-a="est" data-v="'+s+'">'+s+'</button>').join('')+'</div></div>'+
