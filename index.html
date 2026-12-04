@@ -106,7 +106,7 @@ const upd=(w,s)=>sched(w,s)&&!(w.skips||[]).includes(s);
 function exp(w){if(w.total==null)return null;if(!w.type||!A.includes(w.status))return w.total;let c=0,e=td();for(let d=ad(w.asof||e,1),i=0;d<=e&&i<800;d=ad(d,1),i++)if(upd(w,d))c++;return w.total+c}
 const miss=w=>{const e=exp(w);return e==null||w.own==null?0:Math.max(0,e-w.own)};
 const cyc=w=>w.n>0&&w.m>0?' · '+w.n+(w.type=='w'?'주':'회')+'+'+w.m+'휴':'';
-const chip=w=>w.type=='w'?DW[w.dow]+cyc(w):w.type=='d'?'10일'+cyc(w):'';
+const chip=w=>w.type=='w'?DW[w.dow]:w.type=='d'?'10일':'';
 const dlab=s=>{const d=pd(s);return d.getFullYear()+'년 '+(d.getMonth()+1)+'월 '+d.getDate()+'일 ('+DW[d.getDay()]+')'};
 const sday=w=>{if(w.type=='w')return DW[w.dow];if(w.type!='d')return '';const r=(+(w.anchor||td()).slice(8))%10,l=[];for(let n=10;n<=31;n++)if(n%10==r)l.push(n);if(l.length){const i=l.length-1;if(r==0)l[i]=l[i]+'(31)';else if(r==1)l[i]=l[i]+'(30)'}return l.join(', ')};
 const s1=w=>w.type=='w'?DW[w.dow]+'요 연재':w.type=='d'?'10일 연재':'';
