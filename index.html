@@ -9,21 +9,21 @@
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{font-family:'Noto Sans KR',-apple-system,sans-serif;color:var(--ink);background:var(--bg);-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;cursor:pointer}
-#app{max-width:520px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
-.body{flex:1;overflow-y:auto;padding-bottom:16px}
-h1{margin:0;font-size:28px;font-weight:700}
-.ti{display:flex;justify-content:space-between;align-items:flex-end;padding:20px 20px 8px}
-.sub{font-size:13px;color:var(--mu);margin-top:2px}
-.nv{display:flex;gap:6px}.nv button{height:36px;min-width:36px;padding:0 10px;border:1px solid #e0ddd3;border-radius:18px;background:#fff;font-size:13px}
-.pt{display:flex;padding:12px 12px 0;border-bottom:1px solid #e8e6df;overflow-x:auto}
+#app{max-width:520px;margin:0 auto;height:100%;display:flex;flex-direction:column;padding-top:calc(env(safe-area-inset-top) + 8px)}
+.body{flex:1;overflow-y:auto;padding-bottom:32px}
+h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.5px}
+.ti{display:flex;justify-content:space-between;align-items:flex-end;padding:40px 24px 14px}
+.sub{font-size:13px;color:var(--mu);margin-top:6px}
+.nv{display:flex;gap:8px}.nv button{height:36px;min-width:36px;padding:0 10px;border:1px solid #e0ddd3;border-radius:18px;background:#fff;font-size:13px}
+.pt{display:flex;padding:20px 16px 0;border-bottom:1px solid #e8e6df;overflow-x:auto}
 .pt button{flex:none;height:44px;padding:0 12px;border:0;background:none;font-size:15px;color:var(--mu);border-bottom:2px solid transparent}
 .pt .on{color:var(--ink);font-weight:700;border-color:var(--ink)}
-.add{height:44px;width:44px;border-radius:22px;border:0;background:var(--y);font-size:24px}
-.sh{display:flex;align-items:center;width:100%;height:44px;padding:0 20px;border:0;background:none;text-align:left;font-size:13px;font-weight:700;color:var(--mu);margin-top:4px}
+.add{height:48px;width:48px;border-radius:24px;border:0;background:var(--y);font-size:24px}
+.sh{display:flex;align-items:center;width:100%;height:44px;padding:0 24px;border:0;background:none;text-align:left;font-size:13px;font-weight:700;color:var(--mu);margin-top:14px}
 .sh::before{content:"";width:3px;height:18px;background:#c9c6bb;border-radius:2px;margin-right:10px}
 .sh span{margin-left:auto}
-.r,.w{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 33px;border-bottom:1px solid var(--ln)}
-.r{min-height:42px;font-size:15px;cursor:pointer}.w{padding-top:10px;padding-bottom:10px}
+.r,.w{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px 0 20px;margin:0 16px 8px;background:#fff;border:1px solid var(--ln);border-radius:20px}
+.r{min-height:56px;font-size:15px;cursor:pointer}.w{padding-top:14px;padding-bottom:14px}
 .g{display:flex;gap:6px;align-items:center;white-space:nowrap}
 .c{font-style:normal;font-size:12px;color:#4a4a50;background:#f0eee7;border-radius:6px;padding:3px 8px}
 .m{font-size:12px;font-weight:700;color:#8a4b00;background:#fdebd6;border-radius:6px;padding:3px 8px;white-space:nowrap}
@@ -32,18 +32,18 @@ h1{margin:0;font-size:28px;font-weight:700}
 .b{height:36px;min-width:48px;padding:0 8px;border-radius:8px;font-size:13px;font-weight:700;border:1px solid #d9d6cb;background:#fff}
 .b.p{background:var(--y);border-color:var(--y)}
 .off .wn{text-decoration:line-through;color:var(--mu)}
-.days{display:flex;gap:6px;padding:8px 20px 12px}
-.day{flex:1;height:60px;border-radius:12px;border:1px solid #e0ddd3;background:#fff;font-size:12px;color:#4a4a50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.days{display:flex;gap:8px;padding:8px 24px 12px}
+.day{flex:1;height:64px;border-radius:16px;border:1px solid #e0ddd3;background:#fff;font-size:12px;color:#4a4a50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .day b{font-size:16px}.day.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.fc{display:flex;gap:8px;padding:12px 20px 4px;overflow-x:auto}
+.fc{display:flex;gap:8px;padding:12px 24px 4px;overflow-x:auto}
 .fc button{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid #e0ddd3;background:#fff;font-size:13px;color:#4a4a50}
 .fc .on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.so{display:flex;gap:18px;padding:4px 20px 8px}.so button{height:36px;padding:0;border:0;background:none;font-size:13px;color:var(--mu)}.so .on{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--ink)}
-.tabs{display:flex;border-top:1px solid #e8e6df;background:#fff;padding-bottom:env(safe-area-inset-bottom)}
-.tab{flex:1;height:64px;border:0;background:none;font-size:12px;color:var(--mu)}.tab.on{color:var(--ink);font-weight:700;box-shadow:inset 0 3px 0 var(--y)}
-.emp{padding:40px 33px;color:var(--mu);font-size:14px;line-height:1.6}
+.so{display:flex;gap:18px;padding:8px 24px 12px}.so button{height:36px;padding:0;border:0;background:none;font-size:13px;color:var(--mu)}.so .on{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--ink)}
+.tabs{display:flex;border-top:1px solid #e8e6df;background:#fff;padding:8px 8px calc(10px + env(safe-area-inset-bottom))}
+.tab{flex:1;height:56px;border:0;background:none;font-size:11px;color:#a0a0a6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.tab svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.tab.on{color:var(--ink);font-weight:700}.tab.on svg{stroke:var(--ink);stroke-width:2.2}
+.emp{padding:32px 28px;color:var(--mu);font-size:14px;line-height:1.6}
 .sg{font-size:12px;color:var(--mu)}
-.sp{padding:0 20px 20px}.sp h2{font-size:15px;margin:24px 0 8px}
+.sp{padding:0 24px 24px}.sp h2{font-size:15px;margin:24px 0 8px}
 .in{height:44px;width:100%;border:1px solid #d9d6cb;border-radius:10px;padding:0 12px;background:#fff;font:inherit;font-size:15px}
 textarea.in{height:160px;padding:10px 12px}
 .big{height:48px;width:100%;border:0;border-radius:12px;background:var(--y);font-size:15px;font-weight:700}
@@ -57,7 +57,7 @@ textarea.in{height:160px;padding:10px 12px}
 .two{display:flex;gap:10px}.two .f{flex:1}
 .sk{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:10px;padding:0 14px;height:44px;margin-bottom:6px}
 .x{border:0;background:none;color:#8a4b00;font-weight:700;height:44px}
-#to{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:0 16px;height:44px;display:none;align-items:center;gap:14px;font-size:14px;white-space:nowrap}
+#to{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:0 16px;height:44px;display:none;align-items:center;gap:14px;font-size:14px;white-space:nowrap}
 #to.on{display:flex}#to button{border:0;background:none;color:var(--y);font-weight:700}
 </style></head><body>
 <div id="app"></div><div id="sh"><div id="sc"></div></div><div id="to"></div>
@@ -99,8 +99,9 @@ let h='<div class="pt">'+db.p.map(x=>'<button class="'+(x.id==p.id?'on':'')+'" d
 S.forEach(s=>{const ws=db.w.filter(w=>w.pid==p.id&&w.status==s);if(!ws.length)return;const o=s in ui.op?ui.op[s]:1;h+='<button class="sh" data-a="tg" data-v="'+s+'">'+s+' · '+ws.length+'<span>'+(o?'▾':'▸')+'</span></button>'+(o?ws.map(w=>'<div class="r" data-a="ed" data-i="'+w.id+'"><span>'+(w.tag?w.tag+' ':'')+E(w.name)+'</span><span class="g">'+(chip(w)?'<i class="c">'+chip(w)+'</i>':'')+(miss(w)?'<span class="m">미소장 '+miss(w)+'화</span>':'')+'</span></div>').join(''):'')});
 return h+(db.w.some(w=>w.pid==p.id)?'':'<div class="emp">작품이 없어요. + 버튼으로 추가하거나 설정에서 메모를 붙여넣어 한 번에 등록하세요.</div>')}
 function vs(){return '<div class="ti"><h1>설정</h1></div><div class="sp"><h2>일괄 등록</h2><div class="sub" style="margin-bottom:8px">메모를 붙여넣으면 상태 제목과 “- 작품명 (요일, N주 연재 후 N주 휴재)” 줄을 읽어 등록해요. 이미 있는 이름은 건너뛰어요.</div><select class="in" id="ip">'+db.p.map(p=>'<option value="'+p.id+'"'+(p.id==ui.pid?' selected':'')+'>'+E(p.name)+'</option>').join('')+'<option value="">새 플랫폼…</option></select><textarea class="in" id="it" style="margin-top:8px" placeholder="연재\n- 작품명 (화, 5주 연재 후 1주 휴재)\n- 작품명 (10일 연재)"></textarea><button class="big" style="margin-top:8px" data-a="imp">등록</button><h2>백업</h2><div class="ln"><button class="big" data-a="exp">내보내기</button><button class="big o" data-a="inp">가져오기</button></div><input type="file" id="fi" accept="application/json,.json" hidden><h2>플랫폼 관리</h2>'+(db.p.map(p=>'<div class="sk"><span>'+E(p.name)+'</span><span><button class="x" data-a="ren" data-v="'+p.id+'">이름 변경</button><button class="x" data-a="delp" data-v="'+p.id+'">삭제</button></span></div>').join('')||'<div class="sub">등록한 플랫폼이 없어요.</div>')+'<button class="big o" style="margin-top:8px" data-a="addp">플랫폼 추가</button><div class="sub" style="margin-top:24px">작품 '+db.w.length+'개 · 데이터는 이 기기의 브라우저에만 저장돼요. 백업을 가끔 내보내 주세요.</div></div>'}
+const IC={u:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',m:'<svg viewBox="0 0 24 24"><path d="M12 4v10M8 10.5l4 4 4-4M4 15v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2"/></svg>',p:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg>',s:'<svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>'};
 function render(r){const b=$('.body'),y=b&&!r?b.scrollTop:0,t=ui.tab,h={u:vu,m:vm,p:vp,s:vs}[t]();
-$('#app').innerHTML='<div class="body">'+h+'</div><div class="tabs">'+[['u','업데이트'],['m','미소장'],['p','플랫폼'],['s','설정']].map(([k,n])=>'<button class="tab'+(k==t?' on':'')+'" data-a="tab" data-v="'+k+'">'+n+'</button>').join('')+'</div>';$('.body').scrollTop=y}
+$('#app').innerHTML='<div class="body">'+h+'</div><div class="tabs">'+[['u','업데이트'],['m','미소장'],['p','플랫폼'],['s','설정']].map(([k,n])=>'<button class="tab'+(k==t?' on':'')+'" data-a="tab" data-v="'+k+'">'+IC[k]+'<span>'+n+'</span></button>').join('')+'</div>';$('.body').scrollTop=y}
 /* 편집 시트 */
 function sheet(w,isNew){ed=JSON.parse(JSON.stringify(w));ed._n=isNew;ds()}
 function ds(){const w=ed,u=w.type=='w'?'주':'회';$('#sc').innerHTML=
