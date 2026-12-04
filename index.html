@@ -186,7 +186,7 @@ case 'p1':act(()=>{w.own=(w.own||0)+1;w.lastOwn=td()});break;
 case 'all':if(exp(w)==null){toast('전체 회차를 먼저 입력해 주세요');break}act(()=>{w.own=Math.max(w.own||0,exp(w));w.lastOwn=td()});break;
 case 'pf':ui.pid=v;render(1);break;
 case 'tg':ui.op[v]=(v in ui.op?ui.op[v]:0)?0:1;render();break;
-case 'coin':{const p=P(ui.pid),x=prompt('코인 (자유롭게 입력)',p.coin||'');if(x!=null)act(()=>{p.coin=x.trim()});break}
+case 'coin':{const p=P(ui.pid),x=prompt('',p.coin||'');if(x!=null)act(()=>{p.coin=x.trim()});break}
 case 'addp':{const x=prompt('플랫폼 이름');if(x&&x.trim())act(()=>{const p={id:uid(),name:x.trim(),coin:''};db.p.push(p);ui.pid=p.id});break}
 case 'ren':{const p=P(v),x=prompt('플랫폼 이름',p.name);if(x&&x.trim())act(()=>{p.name=x.trim()});break}
 case 'delp':if(confirm('이 플랫폼과 안의 작품을 모두 삭제할까요?'))act(()=>{db.p=db.p.filter(x=>x.id!=v);db.w=db.w.filter(x=>x.pid!=v)},'삭제했어요');break;
