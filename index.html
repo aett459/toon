@@ -65,6 +65,7 @@ input.in[type=date]{display:block;-webkit-appearance:none;appearance:none;width:
 input.in[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1em}
 #sh{overscroll-behavior:none;touch-action:none}
 #sc{touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#sc{transition:none}.grab{width:40px;height:5px;border-radius:3px;background:#d6d3c8;margin:-8px auto 14px}
 html.lock,html.lock body{overflow:hidden;position:fixed;width:100%}
 </style></head><body>
 <div id="app"></div><div id="sh"><div id="sc"></div></div><div id="to"></div>
@@ -113,16 +114,23 @@ $('#app').innerHTML='<div class="body">'+h+'</div><div class="tabs">'+[['u','업
 /* 편집 시트 */
 function sheet(w,isNew){ed=JSON.parse(JSON.stringify(w));ed._n=isNew;ds()}
 function ds(){const w=ed,u=w.type=='w'?'주':'회';$('#sc').innerHTML=
-'<div class="f"><label>작품명</label><input class="in" id="fn" value="'+E(w.name)+'"></div><div class="two"><div class="f"><label>작가</label><input class="in" id="fa" value="'+E(w.author)+'"></div><div class="f"><label>플랫폼</label><select class="in" id="fp">'+db.p.map(p=>'<option value="'+p.id+'"'+(p.id==w.pid?' selected':'')+'>'+E(p.name)+'</option>').join('')+'</select></div></div>'+
+'<div class="grab"></div>'+'<div class="f"><label>작품명</label><input class="in" id="fn" value="'+E(w.name)+'"></div><div class="two"><div class="f"><label>작가</label><input class="in" id="fa" value="'+E(w.author)+'"></div><div class="f"><label>플랫폼</label><select class="in" id="fp">'+db.p.map(p=>'<option value="'+p.id+'"'+(p.id==w.pid?' selected':'')+'>'+E(p.name)+'</option>').join('')+'</select></div></div>'+
 '<div class="f"><span class="k">상태</span><div class="cp st">'+S.map(s=>'<button class="'+(s==w.status?'on':'')+'" data-a="est" data-v="'+s+'">'+s+'</button>').join('')+'</div></div>'+
 '<div class="two"><div class="f"><label>소장 회차</label><input class="in" id="fo" type="number" inputmode="numeric" value="'+(w.own==null?'':w.own)+'"></div><div class="f"><label>전체 회차</label><input class="in" id="ft" type="number" inputmode="numeric" value="'+(w.total==null?'':w.total)+'"></div></div><div class="f"><label>전체 회차 확인일</label><input class="in" id="fs" type="date" value="'+(w.asof||'')+'"></div>'+
 '<div class="f"><span class="k">연재 주기</span><div class="cp">'+[['','없음'],['w','주 1회'],['d','10일 1회']].map(([k,n])=>'<button class="'+(k==w.type?'on':'')+'" data-a="ety" data-v="'+k+'">'+n+'</button>').join('')+'</div></div>'+
 (w.type?(w.type=='w'?'<div class="f"><span class="k">요일</span><div class="cp">'+[...DW].map((n,i)=>'<button class="'+(i==w.dow?'on':'')+'" data-a="edw" data-v="'+i+'">'+n+'</button>').join('')+'</div></div>':'')+
 '<div class="two"><div class="f"><label>정기 휴재: 연재 ('+u+')</label><input class="in" id="fcn" type="number" inputmode="numeric" value="'+(w.n||'')+'"></div><div class="f"><label>그 뒤 휴재 ('+u+')</label><input class="in" id="fcm" type="number" inputmode="numeric" value="'+(w.m||'')+'"></div></div><div class="f"><label>기준 업데이트 날짜 (연재 첫 회 날짜)</label><input class="in" id="fan" type="date" value="'+(w.anchor||'')+'"></div>'+
 '<div class="f"><span class="k">비정기 휴재 날짜</span>'+(w.skips||[]).map(s=>'<div class="sk"><span>'+s+'</span><button class="x" data-a="dsk" data-v="'+s+'">삭제</button></div>').join('')+'<div class="ln"><input class="in" id="fk" type="date"><button class="b" style="height:44px" data-a="ask">추가</button></div></div>':'')+
-'<div class="f"><label>메모</label><input class="in" id="fm" value="'+E(w.note)+'"></div><div class="ln"><button class="big" data-a="sv">저장</button>'+(w._n?'':'<button class="big o" style="color:#8a4b00" data-a="dw">삭제</button>')+'</div><button class="big" style="background:none;margin-top:8px;font-weight:400" data-a="cl">닫기</button>';$('#sh').className='on';document.documentElement.classList.add('lock')}
+'<div class="f"><label>메모</label><input class="in" id="fm" value="'+E(w.note)+'"></div><div class="ln"><button class="big" data-a="sv">저장</button>'+(w._n?'':'<button class="big o" style="color:#8a4b00" data-a="dw">삭제</button>')+'</div><button class="big" style="background:none;margin-top:8px;font-weight:400" data-a="cl">닫기</button>';if($('#sh').className!='on'){const c=$('#sc');c.style.transition='none';c.style.transform='';$('#sh').style.background=''}$('#sh').className='on';document.documentElement.classList.add('lock')}
 function sy(){const v=i=>{const e=$('#'+i);return e?e.value:null},n=i=>{const x=v(i);return x===''||x==null?null:+x};ed.name=v('fn');ed.author=v('fa');ed.pid=v('fp');ed.own=n('fo');ed.total=n('ft');ed.asof=v('fs')||td();ed.note=v('fm');if($('#fcn')){ed.n=n('fcn')||0;ed.m=n('fcm')||0;ed.anchor=v('fan')||td()}}
-const cl=()=>{$('#sh').className='';document.documentElement.classList.remove('lock');ed=null};
+const cl=()=>{$('#sh').className='';$('#sc').style.transform='';$('#sh').style.background='';document.documentElement.classList.remove('lock');ed=null};
+(()=>{const c=$('#sc'),h=$('#sh');let y0=0,dy=0,dr=false,t0=0;
+c.addEventListener('touchstart',e=>{y0=e.touches[0].clientY;dy=0;dr=false;t0=Date.now();c.style.transition='none'},{passive:true});
+c.addEventListener('touchmove',e=>{const d=e.touches[0].clientY-y0;if(!dr){if(d>6&&c.scrollTop<=0)dr=true;else return}
+dy=Math.max(0,d);e.preventDefault();c.style.transform='translateY('+dy+'px)';h.style.background='rgba(0,0,0,'+(.35*Math.max(0,1-dy/600))+')'},{passive:false});
+const end=()=>{if(!dr)return;dr=false;c.style.transition='transform .22s ease';const fast=dy/(Date.now()-t0)>.6;
+if(dy>110||(fast&&dy>40)){c.style.transform='translateY(100%)';h.style.transition='background .22s';h.style.background='rgba(0,0,0,0)';setTimeout(()=>{cl();h.style.transition=''},220)}else{c.style.transform='';h.style.background=''}};
+c.addEventListener('touchend',end);c.addEventListener('touchcancel',end)})();
 $('#sh').addEventListener('touchmove',e=>{const c=$('#sc');if(!c.contains(e.target)||c.scrollHeight<=c.clientHeight+1)e.preventDefault()},{passive:false});
 /* 메모 붙여넣기 → 작품 */
 function parse(t,pid){const out=[];let st='연재';for(let l of t.split(/\r?\n/)){l=l.trim();if(!l)continue;const m=l.match(/^[-–—•*]\s*(.+)$/);
