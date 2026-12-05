@@ -17,6 +17,10 @@ h1{margin:0;font-size:30px;font-weight:700;letter-spacing:-.5px}
 .ti{display:flex;justify-content:space-between;align-items:flex-end;padding:40px 24px 14px}
 .sub{font-size:13px;color:var(--mu);margin-top:6px}
 .nv{display:flex;gap:8px}.nv button{height:36px;min-width:36px;padding:0 10px;border:1px solid var(--bd);border-radius:18px;background:var(--card);font-size:13px}
+.nv.un{width:144px;gap:6px;flex:none}
+.nv .u2{display:inline-flex;flex:1 1 auto;min-width:0;height:36px;border:1px solid var(--bd);border-radius:18px;background:var(--card);padding:2px;gap:2px;align-items:center}
+.nv .u2 button{flex:1 1 auto;height:30px;min-width:0;padding:0 4px;border:0;border-radius:15px;background:none;font-size:12px;white-space:nowrap;color:var(--mu)}
+.nv .u2 button.on{background:var(--chip);color:var(--ink);font-weight:700}
 .pt{display:flex;padding:20px 16px 0;border-bottom:1px solid var(--ln2);overflow-x:auto}
 .pt button{flex:none;height:44px;padding:0 12px;border:0;background:none;font-size:15px;color:var(--mu);border-bottom:2px solid transparent}
 .pt .on{color:var(--ink);font-weight:700;border-color:var(--ink)}
@@ -77,7 +81,7 @@ input,select,textarea,.in{font-size:16px}
 .wn2 button.tdy{width:auto;min-width:56px;padding:0 14px;font-size:13px;font-weight:700}.wn2 button.tdy.dis{color:var(--dim);font-weight:400}
 .wb{display:flex;justify-content:space-between;align-items:center;padding:0 24px}
 .jd{position:relative;display:inline-flex;align-items:center;height:36px;font-size:13px;font-weight:700;line-height:1}.jd input{position:absolute;inset:0;width:100%;height:100%;opacity:0;-webkit-appearance:none;appearance:none}
-.wn2{display:flex;gap:8px;align-items:center}.wn2 button{display:inline-flex;align-items:center;justify-content:center;height:36px;width:36px;border:1px solid var(--bd);border-radius:18px;background:var(--card);font-size:18px;line-height:1;padding:0}
+.wn2{display:flex;gap:8px;align-items:center;width:144px;flex:none}.wn2 button.tdy{flex:1;min-width:0;padding:0 6px}.wn2 button{display:inline-flex;align-items:center;justify-content:center;height:36px;width:36px;border:1px solid var(--bd);border-radius:18px;background:var(--card);font-size:18px;line-height:1;padding:0}
 
 .add,.b.p,.big:not(.o){color:#1c1c1e}
 .ws .m{background:none;padding:0}
@@ -94,7 +98,7 @@ const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"]/g
 const pd=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)},fd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),td=()=>fd(new Date()),ad=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return fd(d)},df=(a,b)=>Math.round((pd(a)-pd(b))/864e5),md=s=>(+s.slice(5,7))+'/'+(+s.slice(8));
 const mg=d=>{d.w.forEach(w=>{if(w.status=='모으는 중'){w.status='연재';w.collect=true}if(w.status=='보류')w.status='연재';if(w.collect==null)w.collect=false;if(w.read==null)w.read=false});return d};
 let db={p:[],w:[]};try{const x=JSON.parse(localStorage.getItem(K));if(x&&x.p&&x.w)db=mg(x)}catch(e){}
-let ui={mo:{},hs:{},tab:'u',d:td(),pid:null,pm:'home',ps:'연재',f:'전체',rf:'전체',so:'r',qm:'',qp:'',op:{'시즌 완결':0,'완결':0}},snap=null,ed=null,tt;
+let ui={uc:0,mo:{},hs:{},tab:'u',d:td(),pid:null,pm:'home',ps:'연재',f:'전체',rf:'전체',so:'r',qm:'',qp:'',op:{'시즌 완결':0,'완결':0}},snap=null,ed=null,tt;
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch(e){toast('저장하지 못했어요. 백업을 내보내 주세요')}};
 const uid=()=>Math.random().toString(36).slice(2,9);
 const blank=pid=>({id:uid(),name:'',author:'',pid,status:'연재',own:null,total:null,asof:td(),type:'',dow:new Date().getDay(),n:0,m:0,anchor:td(),skips:[],done:{},lastOwn:null,note:'',tag:'',collect:false,read:false});
@@ -119,9 +123,9 @@ const r=sk?'<button class="b" data-a="unsk" '+a+'>취소</button>':dn?'<button c
 const d2=sday(w),e=exp(w),t=sk?'이번 회차 휴재':dn?'소장 완료':'';
 return '<div class="w wk'+(sk?' off':'')+'" data-a="ed" '+a+' style="cursor:pointer"><div class="wc"><div class="wl"><span class="wn">'+E(w.name)+'</span>'+(w.author?'<span class="sst au">'+E(w.author)+'</span>':'')+(t?'<span class="sst">· '+t+'</span>':'')+'</div><div class="wk2">'+E(d2)+'</div><div class="wk2"><span'+(m?' class="mm"':'')+'>소장 '+(w.own==null?'–':w.own)+' / 전체 '+(e==null?'–':e)+'</span>'+(w.note?' · '+E(w.note):'')+'</div></div><div class="bt">'+r+'</div></div>'}
 function vu(){const mon=ad(ui.d,-pd(ui.d).getDay()),ds=[0,1,2,3,4,5,6].map(i=>ad(mon,i));
-let h='<div class="ti"><h1>업데이트</h1><div class="nv"><button data-a="exp" aria-label="백업" style="width:44px;height:44px;border-radius:22px;padding:0;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 14v3a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-3"/></svg></button></div></div><div class="wb"><label class="jd"><span>'+dlab(ui.d)+' ▾</span><input type="date" id="jd" value="'+ui.d+'"></label><div class="wn2"><button data-a="wk" data-v="-7" aria-label="이전 주"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button data-a="to" class="tdy'+(ui.d==td()?' dis':'')+'">오늘</button><button data-a="wk" data-v="7" aria-label="다음 주"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="days">'+ds.map((d,i)=>'<button class="day'+(d==ui.d?' on':'')+'" data-a="day" data-v="'+d+'">'+DW[i]+'<b>'+(+d.slice(8))+'</b></button>').join('')+'</div>',n=0;
-db.p.forEach(p=>{const ws=db.w.filter(w=>w.pid==p.id&&A.includes(w.status)&&!w.collect&&sched(w,ui.d));if(!ws.length)return;n+=ws.length;h+='<div class="sh">'+E(p.name)+'</div>'+ws.map(ru).join('')});
-return h+(n?'':'<div class="emp">'+(db.w.length?'이 날 업데이트되는 작품이 없어요.':'아직 등록한 작품이 없어요. 설정에서 메모를 붙여넣어 한 번에 등록하거나, 모아보기 탭에서 하나씩 추가하세요.')+'</div>')}
+let h='<div class="ti"><h1>업데이트</h1><div class="nv un"><div class="u2" role="group" aria-label="보기 전환"><button data-a="uc" data-v="0" class="'+(ui.uc?'':'on')+'" aria-pressed="'+(ui.uc?'false':'true')+'">연재</button><button data-a="uc" data-v="1" class="'+(ui.uc?'on':'')+'" aria-pressed="'+(ui.uc?'true':'false')+'">모으는 중</button></div><button data-a="exp" aria-label="백업" style="width:36px;height:36px;min-width:36px;flex:none;border-radius:18px;padding:0;display:grid;place-items:center"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 14v3a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-3"/></svg></button></div></div><div class="wb"><label class="jd"><span>'+dlab(ui.d)+' ▾</span><input type="date" id="jd" value="'+ui.d+'"></label><div class="wn2"><button data-a="wk" data-v="-7" aria-label="이전 주"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button data-a="to" class="tdy'+(ui.d==td()?' dis':'')+'">오늘</button><button data-a="wk" data-v="7" aria-label="다음 주"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="days">'+ds.map((d,i)=>'<button class="day'+(d==ui.d?' on':'')+'" data-a="day" data-v="'+d+'">'+DW[i]+'<b>'+(+d.slice(8))+'</b></button>').join('')+'</div>',n=0;
+db.p.forEach(p=>{const ws=db.w.filter(w=>w.pid==p.id&&A.includes(w.status)&&(ui.uc?w.collect:!w.collect)&&sched(w,ui.d));if(!ws.length)return;n+=ws.length;h+='<div class="sh">'+E(p.name)+'</div>'+ws.map(ru).join('')});
+return h+(n?'':'<div class="emp">'+(db.w.length?(ui.uc?'이 날 업데이트되는 모으는 중 작품이 없어요.':'이 날 업데이트되는 작품이 없어요.'):'아직 등록한 작품이 없어요. 설정에서 메모를 붙여넣어 한 번에 등록하거나, 모아보기 탭에서 하나씩 추가하세요.')+'</div>')}
 function vm(){const F=['전체','연재','시즌 완결','완결'],L=db.w.filter(w=>w.collect&&(ui.f=='전체'||w.status==ui.f)),tot=L.reduce((a,w)=>a+miss(w),0);
 return '<div class="ti tm"><div><h1>모으는 중</h1><div class="sub">'+L.length+'작품 · 총 '+tot+'화</div></div><div class="sb2'+(ui.qm?' has':'')+'"><input class="in" type="search" id="q" value="'+E(ui.qm)+'" aria-label="작품명, 작가 검색" autocomplete="off" autocorrect="off" enterkeyhint="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><button class="sx" data-a="qclr" aria-label="검색어 지우기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div></div><div class="fc">'+F.map(f=>'<button class="'+(f==ui.f?'on':'')+'" data-a="flt" data-v="'+f+'">'+f+'</button>').join('')+'</div><div class="so">'+[['r','최근 소장순'],['m','미소장 많은 순'],['o','소장 많은 순']].map(([k,n])=>'<button class="'+(k==ui.so?'on':'')+'" data-a="srt" data-v="'+k+'">'+n+'</button>').join('')+'</div><div id="lst">'+vml()+'</div>'}
 function vml(){const q=(ui.qm||'').trim().toLowerCase(),L=db.w.filter(w=>w.collect&&(ui.f=='전체'||w.status==ui.f)&&(!q||hit(w,q)));let h='';
@@ -206,6 +210,7 @@ switch(a){
 case 'tab':if(v==ui.tab){if(v=='m')ui.qm='';if(v=='p')ui.qp=''}if(v=='p'&&ui.tab=='p')ui.pm='home';ui.tab=v;render(1);break;
 case 'wk':ui.d=ad(ui.d,+v);render(1);break;
 case 'to':ui.d=td();render(1);break;
+case 'uc':ui.uc=+v;render();break;
 case 'day':ui.d=v;render();break;
 case 'own':act(()=>{w.done=w.done||{};w.done[d]=w.lastOwn||'';w.own=(w.own||0)+1;w.lastOwn=td()});break;
 case 'undn':act(()=>{w.own=Math.max(0,(w.own||0)-1);w.lastOwn=w.done[d]||null;delete w.done[d]});break;
