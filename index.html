@@ -239,7 +239,7 @@ case 'imp':{let pid=$('#ip').value,t=$('#it').value,nm=null,cnt=0;if(!t.trim()){
 if(!pid){toast('등록할 플랫폼이 없어요');break}
 act(()=>{const nk=n=>String(n).replace(/\s+/g,'').toLowerCase(),ex=new Set(db.w.filter(x=>x.pid==pid).map(x=>nk(x.name))),L=parse(t,pid).filter(x=>{const k=nk(x.name);if(ex.has(k))return false;ex.add(k);return true});db.w.push(...L);ui.pid=pid;ui.pm='p';ui.tab='p';pushPm();cnt=L.length});
 toast(cnt+'개 등록했어요',1);break}
-case 'exp':{const b=new Blob([JSON.stringify(db,null,1)],{type:'application/json'}),l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='toon-arch-'+td()+'.json';l.click();break}
+case 'exp':{(async()=>{const nm='toon-arch-'+td()+'.json',b=new Blob([JSON.stringify(db,null,1)],{type:'application/json'});let done=false;try{const f=new File([b],nm,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});done=true}}catch(e){if(e&&e.name==='AbortError')return}if(!done){const u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download=nm;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}toast('백업 파일을 내보냈어요')})();break}
 case 'inp':$('#fi').click();break;
 case 'undo':if(snap){db=JSON.parse(snap);save();render();$('#to').className=''}break;
 case 'est':sy();ed.status=v;ds();break;
