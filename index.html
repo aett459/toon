@@ -98,7 +98,7 @@ const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"]/g
 const pd=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)},fd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),td=()=>fd(new Date()),ad=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return fd(d)},df=(a,b)=>Math.round((pd(a)-pd(b))/864e5),md=s=>(+s.slice(5,7))+'/'+(+s.slice(8));
 const mg=d=>{d.w.forEach(w=>{if(w.status=='모으는 중'){w.status='연재';w.collect=true}if(w.status=='보류')w.status='연재';if(w.collect==null)w.collect=false;if(w.read==null)w.read=false});return d};
 let db={p:[],w:[]};try{const x=JSON.parse(localStorage.getItem(K));if(x&&x.p&&x.w)db=mg(x)}catch(e){}
-let ui={uc:0,mo:{},hs:{},tab:'u',d:td(),pid:null,pm:'home',ps:'연재',f:'전체',rf:'전체',so:'r',qm:'',qp:'',op:{'시즌 완결':0,'완결':0}},snap=null,ed=null,tt;
+let ui={uc:0,rh:{},mo:{},hs:{},tab:'u',d:td(),pid:null,pm:'home',ps:'연재',f:'전체',rf:'전체',so:'r',qm:'',qp:'',op:{'시즌 완결':0,'완결':0}},snap=null,ed=null,tt;
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch(e){toast('저장하지 못했어요. 백업을 내보내 주세요')}};
 const uid=()=>Math.random().toString(36).slice(2,9);
 const blank=pid=>({id:uid(),name:'',author:'',pid,status:'연재',own:null,total:null,asof:td(),type:'',dow:new Date().getDay(),n:0,m:0,anchor:td(),skips:[],done:{},lastOwn:null,note:'',tag:'',collect:false,read:false});
@@ -135,7 +135,7 @@ return h+(L.length?'':'<div class="emp">'+(q?'검색 결과가 없어요.':'모�
 const srk=(a,b)=>{const k=w=>[w.type=='w'?0:w.type=='d'?1:2,w.type=='w'?(w.dow+6)%7:0,w.n>0&&w.m>0?1:0];const x=k(a),y=k(b);for(let i=0;i<3;i++)if(x[i]!=y[i])return x[i]-y[i];return a.name.localeCompare(b.name,'ko')};
 function vr(){const F=['전체','연재','시즌 완결','완결'],L=db.w.filter(w=>w.read&&(ui.rf=='전체'||w.status==ui.rf));
 let h='<div class="ti"><div><h1>읽기</h1><div class="sub">'+L.length+'작품</div></div></div><div class="fc">'+F.map(f=>'<button class="'+(f==ui.rf?'on':'')+'" data-a="rflt" data-v="'+f+'">'+f+'</button>').join('')+'</div>';
-db.p.forEach(p=>{const ws=L.filter(w=>w.pid==p.id).sort((a,b)=>S.indexOf(a.status)-S.indexOf(b.status)||a.name.localeCompare(b.name,'ko'));if(!ws.length)return;h+='<div class="sh rd">'+E(p.name)+' · '+ws.length+'</div>'+ws.map(w=>{const d2=[sday(w),cnt(w),w.note].filter(Boolean).map(E).join(' · ');return '<div class="w wk" data-a="ed" data-i="'+w.id+'" style="cursor:pointer"><div class="wc"><div class="wl"><span class="wn">'+E(w.name)+'</span>'+(w.author?'<span class="sst au">'+E(w.author)+'</span>':'')+'<span class="sst">· '+w.status+'</span></div>'+(d2?'<div class="wk2">'+d2+'</div>':'')+'</div></div>'}).join('')});
+db.p.forEach(p=>{const ws=L.filter(w=>w.pid==p.id).sort((a,b)=>S.indexOf(a.status)-S.indexOf(b.status)||a.name.localeCompare(b.name,'ko'));if(!ws.length)return;const ro=!!ui.rh[p.id];h+='<button class="sh rd" data-a="rtg" data-v="'+p.id+'" aria-expanded="'+ro+'">'+E(p.name)+' · '+ws.length+'<span>'+(ro?'▾':'▸')+'</span></button>';if(!ro)return;h+=ws.map(w=>{const d2=[sday(w),cnt(w),w.note].filter(Boolean).map(E).join(' · ');return '<div class="w wk" data-a="ed" data-i="'+w.id+'" style="cursor:pointer"><div class="wc"><div class="wl"><span class="wn">'+E(w.name)+'</span>'+(w.author?'<span class="sst au">'+E(w.author)+'</span>':'')+'<span class="sst">· '+w.status+'</span></div>'+(d2?'<div class="wk2">'+d2+'</div>':'')+'</div></div>'}).join('')});
 return h+(L.length?'':'<div class="emp">읽는 작품이 없어요. 작품 편집에서 “읽기”를 켜면 여기에 모여요.</div>')}
 const cnt=w=>{const e=exp(w);return w.own==null&&e==null?'':(w.own==null?'–':w.own)+'/'+(e==null?'–':e)};
 const rowp=(w,s)=>{const d2=[cnt(w),w.note].filter(Boolean).map(E).join(' · ');return '<div class="r wk" data-a="ed" data-i="'+w.id+'"><div class="wc"><div class="wl"><span class="wn">'+(w.tag?E(w.tag)+' ':'')+E(w.name)+'</span>'+(w.author?'<span class="sst au">'+E(w.author)+'</span>':'')+'</div>'+(d2?'<div class="wk2">'+d2+'</div>':'')+'</div><span class="g">'+(s=='모으는 중'?'<i class="c">'+w.status+'</i>':chip(w)?'<i class="c">'+chip(w)+'</i>':'')+'</span></div>'};
@@ -225,6 +225,7 @@ case 'pf':ui.pid=v;ui.pm='p';render(1);break;
 case 'cat':ui.ps=v;ui.pm='s';render(1);break;
 case 'pback':ui.pm='home';render(1);break;
 case 'mtg':ui.mo[v]=!ui.mo[v];render();break;
+case 'rtg':ui.rh[v]=!ui.rh[v];render();break;
 case 'htg':ui.hs[v]=!ui.hs[v];render();break;
 case 'qclr':{const k=ui.tab=='m'?'qm':'qp';ui[k]='';const q=$('#q');if(q)q.value='';el.closest('.sb2').classList.remove('has');const l=$('#lst');if(l)l.innerHTML=ui.tab=='m'?vml():vpl();break}
 case 'tg':ui.op[v]=(v in ui.op?ui.op[v]:0)?0:1;render();break;
