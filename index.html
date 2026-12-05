@@ -252,6 +252,7 @@ case 'dw':if(confirm('이 작품을 삭제할까요?')){const id=ed.id;act(()=>{
 case 'cl':cl();break}});
 document.addEventListener('change',e=>{if(e.target.id!='fi')return;const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.p||!x.w)throw 0;if(confirm('현재 데이터를 백업 파일 내용으로 바꿀까요?'))act(()=>{db=mg(x)},'가져왔어요')}catch(er){toast('올바른 백업 파일이 아니에요')}};r.readAsText(f)});
 document.addEventListener('input',e=>{if(e.target.id!='q')return;ui[ui.tab=='m'?'qm':'qp']=e.target.value;const sb=e.target.closest('.sb2');if(sb)sb.classList.toggle('has',!!e.target.value);const l=$('#lst');if(l)l.innerHTML=ui.tab=='m'?vml():vpl()});
+document.addEventListener('input',e=>{if(e.target.id!='ft')return;const f=$('#fs');if(f)f.value=td()});
 document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='q')e.target.blur()});
 /* 모아보기 하위 화면: 왼→오 스와이프로 뒤로 */
 (()=>{let sx=null,sy=0;document.addEventListener('touchstart',e=>{const t=e.touches[0];sx=(e.touches.length==1&&ui.tab=='p'&&ui.pm!='home'&&$('#sh').className!='on'&&!(e.target.closest&&e.target.closest('input,textarea,select')))?t.clientX:null;sy=t.clientY},{passive:true});
