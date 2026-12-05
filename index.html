@@ -261,4 +261,5 @@ document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='q')e.ta
 history.replaceState({pm:'home'},'');
 addEventListener('popstate',e=>{if($('#sh').className=='on')cl();const m=e.state&&e.state.pm;ui.pm=m&&m!='home'?m:'home';render(1)});
 render(1);
-</script></body></html>
+</script><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+</body></html>
