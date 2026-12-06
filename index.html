@@ -276,7 +276,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='q')e.ta
 /* 모아보기 하위 화면: 브라우저 기록(history)에 쌓아서 기기 기본 뒤로가기 제스처(왼쪽 가장자리 밀기)를 그대로 사용 */
 history.replaceState({pm:'home'},'');
 addEventListener('popstate',e=>{if($('#sh').className=='on')cl();const m=e.state&&e.state.pm;ui.pm=m&&m!='home'?m:'home';render(1)});
-if(mbMsg){save();setTimeout(()=>toast(mbMsg),300)}
+if(mbMsg)save();
 render(1);
 </script><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body></html>
