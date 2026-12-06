@@ -96,7 +96,22 @@ input,select,textarea,.in{font-size:16px}
 const K='toon-arch-v1',S=['연재','시즌 완결','완결'],A=['연재'],DW='일월화수목금토';
 const $=s=>document.querySelector(s),E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const pd=s=>{const[a,b,c]=s.split('-');return new Date(+a,b-1,+c)},fd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),td=()=>fd(new Date()),ad=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return fd(d)},df=(a,b)=>Math.round((pd(a)-pd(b))/864e5),md=s=>(+s.slice(5,7))+'/'+(+s.slice(8));
-const mg=d=>{d.w.forEach(w=>{if(w.status=='모으는 중'){w.status='연재';w.collect=true}if(w.status=='보류')w.status='연재';if(w.collect==null)w.collect=false;if(w.read==null)w.read=false});return d};
+/* 미블 완결작 순서 1회 재배열 (오래된 구입 순 → ord 오름차순). 이후 추가분은 기존 bump 로직 그대로 */
+const MB_V='mb-order-1',MB=['망령이 부르는 저택','[성비단] 인간 목장 보고서','디어 헌팅','너의 고추를 구하러 왔다!','스토킨 러브','[성비단] 역관광','교수님의 바디 논문','[음란침공 단편선] 소란스러운 한밤에','[음란침공 단편선] 형제애','[음란침공 단편선] 이모션','[음란침공 단편선] 성실한 채무자?','이상한 하루','업앤다운','마이 X 대디','상담원 연결 0번','아이돌 보러 간다며!!','[성비단 쌍방울뎐] 청록연가','사용 후 반품불가','무단사정금지 테리야끼, 피상구, 뚱개, 진월, 마규식, 오프카','이토록 완벽한 도주 계획','[성비단 견공주의] 개와 따뜻한 보일러','남색견문록 현외, 맹수, 가배마리, 진안','가짜 알파 소동','일타삼피'];
+let mbMsg='';
+const mbOrder=d=>{d.mig=d.mig||[];if(d.mig.includes(MB_V))return;const nz=x=>String(x||'').replace(/\[[^\]]*\]/g,'').replace(/[^0-9a-zA-Z가-힣]/g,'').toLowerCase();
+const p=d.p.find(p=>/미블|미스터\s*블루/i.test(p.name));if(!p)return;
+const L=d.w.filter(w=>w.pid==p.id&&w.status=='완결'&&!w.collect),used=new Set(),hit=new Array(MB.length).fill(null);
+const keys=w=>[nz(w.name),nz((w.tag||'')+w.name)].filter(k=>k.length>1);
+[0,1].forEach(pass=>MB.forEach((t,i)=>{if(hit[i])return;const k=nz(t);const w=L.find(w=>!used.has(w.id)&&keys(w).some(x=>pass==0?x==k:(k.startsWith(x)||x.startsWith(k))));if(w){hit[i]=w;used.add(w.id)}}));
+const N=hit.filter(Boolean).length;if(!N)return;
+const rest=L.filter(w=>!used.has(w.id));
+let c=0;hit.forEach(w=>{if(w)w.ord=++c});
+rest.forEach(w=>{w.ord=N+(w.ord||0)});
+d.mig.push(MB_V);
+const miss=MB.filter((t,i)=>!hit[i]);
+mbMsg='미블 완결작 '+N+'개 순서를 바꿨어요'+(miss.length?' · 못 찾은 작품: '+miss.join(', '):'')};
+const mg=d=>{d.w.forEach(w=>{if(w.status=='모으는 중'){w.status='연재';w.collect=true}if(w.status=='보류')w.status='연재';if(w.collect==null)w.collect=false;if(w.read==null)w.read=false});mbOrder(d);return d};
 let db={p:[],w:[]};try{const x=JSON.parse(localStorage.getItem(K));if(x&&x.p&&x.w)db=mg(x)}catch(e){}
 let ui={uc:0,rh:{},mo:{},hs:{},tab:'u',d:td(),pid:null,pm:'home',ps:'연재',f:'전체',rf:'전체',so:'r',qm:'',qp:'',op:{'시즌 완결':0,'완결':0}},snap=null,ed=null,tt;
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(db))}catch(e){toast('저장하지 못했어요. 백업을 내보내 주세요')}};
@@ -260,6 +275,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='q')e.ta
 /* 모아보기 하위 화면: 브라우저 기록(history)에 쌓아서 기기 기본 뒤로가기 제스처(왼쪽 가장자리 밀기)를 그대로 사용 */
 history.replaceState({pm:'home'},'');
 addEventListener('popstate',e=>{if($('#sh').className=='on')cl();const m=e.state&&e.state.pm;ui.pm=m&&m!='home'?m:'home';render(1)});
+if(mbMsg){save();setTimeout(()=>toast(mbMsg),300)}
 render(1);
 </script><script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
 </body></html>
