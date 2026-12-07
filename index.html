@@ -93,11 +93,11 @@ input,select,textarea,.in{font-size:16px}
 
 #dg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;padding:24px;touch-action:none}
 #dg.on{display:flex}
-#dgb{width:100%;max-width:360px;background:var(--card);border-radius:28px;padding:32px 20px 20px;box-shadow:0 8px 32px rgba(0,0,0,.18)}
-#dgm{margin:0 8px 24px;text-align:center;font-size:17px;line-height:1.5;word-break:keep-all;white-space:pre-line}
+#dgb{width:100%;max-width:340px;background:var(--card);border-radius:26px;padding:28px 18px 18px;box-shadow:0 8px 32px rgba(0,0,0,.18)}
+#dgm{margin:0 8px 22px;text-align:center;font-size:15px;line-height:1.5;word-break:keep-all;white-space:pre-line}
 #dgi{display:none;margin:0 0 20px;text-align:center}#dgi.on{display:block}
 #dgbt{display:flex;gap:10px}
-#dgbt button{flex:1;height:56px;border:0;border-radius:20px;font-size:17px;font-weight:700;background:var(--chip);color:var(--ink)}
+#dgbt button{flex:1;height:50px;border:0;border-radius:18px;font-size:15px;font-weight:700;background:var(--chip);color:var(--ink)}
 #dgbt button.y{background:var(--y);color:#1c1c1e}
 #dgbt button:active{filter:brightness(.95)}
 </style></head><body>
@@ -143,7 +143,7 @@ const dlab=s=>{const d=pd(s);return d.getFullYear()+'년 '+(d.getMonth()+1)+'월
 const sday=w=>{if(w.type=='w')return DW[w.dow];if(w.type!='d')return '';const r=(+(w.anchor||td()).slice(8))%10,l=[];for(let n=r<2?10:1;n<=31;n++)if(n%10==r)l.push(n);if(l.length){const i=l.length-1;if(r==0)l[i]=l[i]+'(31)';else if(r==1)l[i]=l[i]+'(30)'}return l.join(', ')};
 const s1=w=>w.type=='w'?DW[w.dow]+'요 연재':w.type=='d'?'10일 연재':'';
 /* 확인/입력 창 */
-function dlg(m,iv){return new Promise(res=>{const d=$('#dg'),i=$('#dgi'),h=iv!==undefined;$('#dgm').textContent=m;i.className=h?'in on':'in';i.value=h?iv:'';d.className='on';if(h)setTimeout(()=>{i.focus();i.select()},50);
+function dlg(m,iv){return new Promise(res=>{const d=$('#dg'),i=$('#dgi'),h=iv!==undefined;$('#dgm').textContent=m;i.className=h?'in on':'in';i.value=h?iv:'';d.className='on';if(h)setTimeout(()=>{i.focus()},50);
 const end=ok=>{d.className='';d.onclick=null;i.onkeydown=null;res(h?(ok?i.value:null):ok)};
 d.onclick=e=>{const b=e.target.closest('[data-d]');if(b)end(b.dataset.d=='1');else if(e.target===d)end(false)};
 i.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();end(true)}}})}
