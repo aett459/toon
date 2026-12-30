@@ -151,7 +151,9 @@ const end=ok=>{d.className='';d.onclick=null;i.onkeydown=null;res(h?(ok?i.value:
 d.onclick=e=>{const b=e.target.closest('[data-d]');if(b)end(b.dataset.d=='1');else if(e.target===d)end(false)};
 i.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();end(true)}}})}
 function toast(m,u){const t=$('#to');t.innerHTML=E(m)+(u?'<button data-a="undo">실행 취소</button>':'');t.className='on';clearTimeout(tt);tt=setTimeout(()=>t.className='',5000)}
-function act(fn,m){snap=JSON.stringify(db);fn();save();render();if(m)toast(m,1)}
+/* 소장 회차가 늘면 이전 값·날짜·순번을 보관(최근 30번), 줄면 해당 시점으로 복원 */
+function zown(prev){const M=new Map(prev.map(w=>[w.id,w]));db.w.forEach(w=>{const o=M.get(w.id),a=o&&o.own||0,n=w.own||0;if(w.z0){w.zh=[{n:0,l:w.z0.l,o:w.z0.o}];delete w.z0}if(n>a){(w.zh=w.zh||[]).push({n:a,l:o&&o.lastOwn||null,o:o&&o.ord!=null?o.ord:null});if(w.zh.length>30)w.zh.shift()}else if(n<a&&w.zh){const i=w.zh.findIndex(h=>h.n>=n);if(i>=0){w.lastOwn=w.zh[i].l;w.ord=w.zh[i].o;w.zh.length=i}}})}
+function act(fn,m){snap=JSON.stringify(db);fn();zown(JSON.parse(snap).w);save();render();if(m)toast(m,1)}
 function ru(w){const d=ui.d,sk=(w.skips||[]).includes(d),dn=w.done&&d in w.done,m=miss(w),a='data-i="'+w.id+'"';
 const r=sk?'<button class="b" data-a="unsk" '+a+'>취소</button>':dn?'<button class="b" data-a="undn" '+a+'>취소</button>':'<button class="b" data-a="sk" '+a+'>휴재</button>'+(d>td()?'':'<button class="b p" data-a="own" '+a+'>소장</button>');
 const d2=sday({...w,status:'연재'}),e=exp(w),t=sk?'이번 회차 휴재':dn?'소장 완료':'';
@@ -284,7 +286,7 @@ case 'ety':sy();if(ed.type!=v)ed._cy=1;ed.type=v;ds();break;
 case 'edw':sy();if(ed.dow!=+v)ed._cy=1;ed.dow=+v;ds();break;
 case 'ask':{sy();const k=$('#fk').value;if(k&&!ed.skips.includes(k)){ed.skips.push(k);ed.skips.sort()}ds();break}
 case 'dsk':sy();ed.skips=ed.skips.filter(x=>x!=v);ds();break;
-case 'sv':{sy();if(!ed.name.trim()){toast('작품명을 입력해 주세요');break}if(ed._oh&&(ed.n!=ed._oh[0]||ed.m!=ed._oh[1]||(ed.anchor||'')!=ed._oh[2]))ed._cy=1;if(ed._dt!==undefined&&!ed._cy&&ed.total===ed._dt&&ed.asof===ed._da){ed.total=ed._ot;ed.asof=ed._oa}delete ed._ot;delete ed._oa;delete ed._dt;delete ed._da;delete ed._cy;delete ed._oh;const o=ed._n,x=ed;delete x._n;act(()=>{if(o){if((x.own||0)>0)bump(x);db.w.push(x)}else{const i=db.w.findIndex(y=>y.id==x.id),old=db.w[i];if(old&&(x.own||0)>(old.own||0))bump(x);db.w[i]=x}},'저장했어요');cl();break}
+case 'sv':{sy();if(!ed.name.trim()){toast('작품명을 입력해 주세요');break}if(ed._oh&&(ed.n!=ed._oh[0]||ed.m!=ed._oh[1]||(ed.anchor||'')!=ed._oh[2]))ed._cy=1;if(ed._dt!==undefined&&!ed._cy&&ed.total===ed._dt&&ed.asof===ed._da){ed.total=ed._ot;ed.asof=ed._oa}delete ed._ot;delete ed._oa;delete ed._dt;delete ed._da;delete ed._cy;delete ed._oh;const o=ed._n,x=ed;delete x._n;act(()=>{if(o){if((x.own||0)>0){x.lastOwn=td();bump(x)}db.w.push(x)}else{const i=db.w.findIndex(y=>y.id==x.id),old=db.w[i];if(old&&(x.own||0)>(old.own||0)){x.lastOwn=td();bump(x)}db.w[i]=x}},'저장했어요');cl();break}
 case 'dw':{const id=ed.id;dlg('이 작품을 삭제할까요?').then(ok=>{if(ok){act(()=>{db.w=db.w.filter(x=>x.id!=id)},'삭제했어요');cl()}});break}
 case 'cl':cl();break}});
 document.addEventListener('change',e=>{if(e.target.id!='fi')return;const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.p||!x.w)throw 0;dlg('현재 데이터를 백업 파일 내용으로\n바꿀까요?').then(ok=>{if(ok)act(()=>{db=mg(x)},'가져왔어요')})}catch(er){toast('올바른 백업 파일이 아니에요')}};r.readAsText(f)});
